@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faiz Ardyansyah | Portofolio Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050000;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigasi Bergaya Bara */
+        nav {
+            background: rgba(10, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 68, 0, 0.2);
+        }
+
+        /* Container Canvas Global */
+        .fire-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 68, 0, 0.1);
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        /* Tipografi Berpijar */
+        .glow-text {
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 68, 0, 0.8), 0 0 20px rgba(255, 68, 0, 0.5);
+        }
+
+        .fire-gradient-text {
+            background: linear-gradient(to bottom, #fff 20%, #ff9100 50%, #ff0000 90%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Card bergaya arang panas */
+        .ember-card {
+            background: rgba(20, 5, 0, 0.6);
+            border: 1px solid rgba(255, 68, 0, 0.3);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ember-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff4d00;
+            box-shadow: 0 0 30px rgba(255, 68, 0, 0.3);
+        }
+
+        /* Button berapi */
+        .btn-fire {
+            background: linear-gradient(45deg, #ff4d00, #ff0000);
+            box-shadow: 0 0 15px rgba(255, 68, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-fire::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Mikrotik Logo Color */
+        .mikrotik-svg {
+            fill: #ffffff;
+            transition: fill 0.5s ease;
+        }
+        .ember-card:hover .mikrotik-svg {
+            fill: #3db8e5;
+        }
+
+        /* Scrollbar kustom */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050000; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#ff4d00, #ff0000); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav class="fixed w-full z-[100] px-6 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-extrabold tracking-tighter glow-text italic">FAIZ.</div>
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold tracking-[0.3em] uppercase">
+                <a href="#hero" class="hover:text-orange-500 transition text-white">Beranda</a>
+                <a href="#skills" class="hover:text-orange-500 transition text-white">Keahlian</a>
+                <a href="#experience" class="hover:text-orange-500 transition text-white">Pengalaman</a>
+                <a href="#blog" class="hover:text-orange-500 transition text-white">Blog</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section id="hero">
+        <canvas class="fire-bg" id="heroCanvas"></canvas>
+        <div class="content-wrapper text-center">
+            <h4 class="text-orange-500 font-bold tracking-[0.4em] uppercase text-xs mb-6">Portofolio Profesional</h4>
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-8 leading-none">
+                Selamat Datang di Website <br>
+                <span class="fire-gradient-text">Faiz Ardyansyah</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+                Menghadirkan integritas dan akurasi dalam pengelolaan data serta solusi infrastruktur teknologi masa depan.
+            </p>
+            <a href="#experience" class="btn-fire px-12 py-4 rounded-full text-sm font-bold uppercase tracking-widest inline-block transition text-white">
+                Hubungi Saya
+            </a>
+        </div>
+    </section>
+
+    <!-- Section 2: Keahlian -->
+    <section id="skills" class="bg-[#080200]">
+        <canvas class="fire-bg" id="skillsCanvas"></canvas>
+        <div class="content-wrapper">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-bold uppercase tracking-tighter italic glow-text">Pilar Kompetensi</h2>
+                <div class="h-1 w-24 bg-orange-600 mx-auto mt-4"></div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="ember-card p-12 text-center group">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="w-16 h-16 mx-auto mb-6 group-hover:scale-110 transition duration-500">
+                    <h3 class="text-sm font-bold tracking-widest uppercase">Python</h3>
+                </div>
+                <div class="ember-card p-12 text-center group">
+                    <svg class="w-16 h-16 mx-auto mb-6 group-hover:scale-110 transition duration-500 mikrotik-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12,2L2,7L12,12L22,7L12,2M2,17L12,22L22,17V12L12,17L2,12V17Z" />
+                    </svg>
+                    <h3 class="text-sm font-bold tracking-widest uppercase">MikroTik</h3>
+                </div>
+                <div class="ember-card p-12 text-center group">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="w-16 h-16 mx-auto mb-6 group-hover:scale-110 transition duration-500">
+                    <h3 class="text-sm font-bold tracking-widest uppercase">HTML5</h3>
+                </div>
+                <div class="ember-card p-12 text-center group">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="w-16 h-16 mx-auto mb-6 group-hover:scale-110 transition duration-500">
+                    <h3 class="text-sm font-bold tracking-widest uppercase">CSS3</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Pengalaman PKL -->
+    <section id="experience" class="bg-[#050000]">
+        <canvas class="fire-bg" id="experienceCanvas"></canvas>
+        <div class="content-wrapper">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold uppercase tracking-tighter italic glow-text">Jalur Karier</h2>
+                <div class="h-1 w-24 bg-orange-600 mx-auto mt-4"></div>
+            </div>
+            <div class="max-w-4xl mx-auto">
+                <div class="ember-card p-8 md:p-12 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-10">
+                        <i class="fas fa-industry text-8xl text-orange-600"></i>
+                    </div>
+                    
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 border-b border-orange-500/20 pb-8">
+                        <div>
+                            <div class="flex items-center space-x-3 mb-4">
+                                <span class="px-4 py-1 bg-orange-600/20 text-orange-400 text-[10px] font-black rounded-full uppercase tracking-[0.2em] border border-orange-600/30">
+                                    Praktik Kerja Lapangan (PKL)
+                                </span>
+                            </div>
+                            <h3 class="text-3xl md:text-4xl font-black text-white italic">Kementerian Perindustrian</h3>
+                            <p class="text-orange-500 font-bold mt-2 tracking-widest uppercase text-xs">Republik Indonesia</p>
+                        </div>
+                        <div class="mt-6 md:mt-0 text-left md:text-right">
+                            <div class="bg-gradient-to-l from-orange-600/20 to-transparent p-4 rounded-r-none rounded-l-2xl border-l-2 border-orange-600">
+                                <p class="text-sm font-black text-white uppercase">5 Jan — 31 Mar 2026</p>
+                                <p class="text-[10px] text-orange-400 mt-1 font-bold">DURASI: 3 BULAN</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-white font-bold mb-4 uppercase text-xs tracking-widest flex items-center">
+                                <span class="w-8 h-[1px] bg-orange-600 mr-3"></span> Tanggung Jawab Utama
+                            </h4>
+                            <p class="text-gray-400 leading-relaxed text-lg mb-6">
+                                Selama masa PKL, saya berkontribusi dalam mendukung operasional digital kementerian melalui manajemen data yang presisi.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white/5 p-6 rounded-2xl border border-white/5 hover:border-orange-500/30 transition group">
+                                <div class="w-12 h-12 bg-orange-600/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-600/40 transition">
+                                    <i class="fas fa-file-archive text-orange-500 text-xl"></i>
+                                </div>
+                                <h5 class="text-white font-bold mb-2 uppercase text-xs">Pengarsipan Data</h5>
+                                <p class="text-gray-500 text-sm leading-relaxed">
+                                    Mengorganisir dan mengelola dokumen fisik serta digital kementerian untuk memastikan aksesibilitas data.
+                                </p>
+                            </div>
+                            <div class="bg-white/5 p-6 rounded-2xl border border-white/5 hover:border-orange-500/30 transition group">
+                                <div class="w-12 h-12 bg-orange-600/20 rounded-xl flex items-center justify-center mb-4 group-hover:bg-orange-600/40 transition">
+                                    <i class="fas fa-database text-orange-500 text-xl"></i>
+                                </div>
+                                <h5 class="text-white font-bold mb-2 uppercase text-xs">Input Data Sistem</h5>
+                                <p class="text-gray-500 text-sm leading-relaxed">
+                                    Melakukan entri data strategis ke dalam sistem informasi kementerian dengan tingkat akurasi tinggi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Blog & Kontak (Update) -->
+    <section id="blog" class="bg-[#080200]">
+        <canvas class="fire-bg" id="blogCanvas"></canvas>
+        <div class="content-wrapper">
+            <div class="grid md:grid-cols-2 gap-20">
+                <div>
+                    <h2 class="text-3xl font-bold mb-12 uppercase tracking-widest glow-text">Wawasan & Publikasi</h2>
+                    <div class="space-y-10">
+                        <div class="group cursor-pointer">
+                            <span class="text-xs font-bold text-orange-600 tracking-widest uppercase">Analisis Data</span>
+                            <h4 class="text-xl font-bold mt-2 group-hover:text-orange-500 transition text-white">Efisiensi Administrasi di Kementrian</h4>
+                            <p class="text-gray-500 text-sm mt-3 leading-relaxed">Pentingnya digitalisasi arsip untuk mempercepat birokrasi di sektor industri nasional.</p>
+                        </div>
+                        <div class="group cursor-pointer">
+                            <span class="text-xs font-bold text-orange-600 tracking-widest uppercase">Jaringan</span>
+                            <h4 class="text-xl font-bold mt-2 group-hover:text-orange-500 transition text-white">Keamanan Data Input</h4>
+                            <p class="text-gray-500 text-sm mt-3 leading-relaxed">Memastikan validasi data yang masuk ke server pusat tetap terjaga integritasnya.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ember-card p-10 border-orange-500/20 bg-gradient-to-br from-orange-900/10 to-transparent flex flex-col justify-center">
+                    <h2 class="text-2xl font-bold mb-8 uppercase tracking-tighter text-white">Mari Terhubung</h2>
+                    <div class="space-y-4">
+                        <a href="https://instagram.com/faizrdynyh" target="_blank" class="flex items-center space-x-6 p-6 bg-white/5 rounded-2xl hover:bg-orange-600/20 transition group border border-white/5 hover:border-orange-500/30">
+                            <i class="fab fa-instagram text-3xl text-gray-400 group-hover:text-orange-500"></i>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-black uppercase text-orange-500 tracking-widest">Instagram</span>
+                                <span class="text-sm font-bold text-white tracking-wide">@faizrdynyh</span>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/6285694937729" target="_blank" class="flex items-center space-x-6 p-6 bg-white/5 rounded-2xl hover:bg-orange-600/20 transition group border border-white/5 hover:border-orange-500/30">
+                            <i class="fab fa-whatsapp text-3xl text-gray-400 group-hover:text-green-500"></i>
+                            <div class="flex flex-col">
+                                <span class="text-[10px] font-black uppercase text-orange-500 tracking-widest">WhatsApp</span>
+                                <span class="text-sm font-bold text-white tracking-wide">+62 856-9493-7729</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center bg-[#050000] border-t border-orange-900/20">
+        <p class="text-gray-600 text-[10px] tracking-[0.5em] font-bold uppercase">&copy; 2026 Faiz Ardyansyah • Jalankan Dengan Semangat</p>
+    </footer>
+
+    <script>
+        class FireSystem {
+            constructor(canvasId, particleCount, minSize, maxSize, speedMult, intensity) {
+                const canvas = document.getElementById(canvasId);
+                if (!canvas) return;
+                
+                this.canvas = canvas;
+                this.ctx = this.canvas.getContext('2d');
+                this.particles = [];
+                this.particleCount = particleCount;
+                this.minSize = minSize;
+                this.maxSize = maxSize;
+                this.speedMult = speedMult;
+                this.intensity = intensity;
+
+                this.init();
+                window.addEventListener('resize', () => this.init());
+            }
+
+            init() {
+                this.canvas.width = window.innerWidth;
+                this.canvas.height = window.innerHeight;
+                this.particles = [];
+                for (let i = 0; i < this.particleCount; i++) {
+                    this.particles.push(this.createParticle());
+                }
+            }
+
+            createParticle() {
+                return {
+                    x: Math.random() * this.canvas.width,
+                    y: this.canvas.height + Math.random() * 200,
+                    size: Math.max(0.1, Math.random() * (this.maxSize - this.minSize) + this.minSize),
+                    speedY: (Math.random() * 2 + 1) * this.speedMult,
+                    speedX: (Math.random() - 0.5) * 2,
+                    life: Math.random() * 100 + 50,
+                    maxLife: 150,
+                    r: 255,
+                    g: Math.floor(Math.random() * (150 * this.intensity) + 50),
+                    b: 0
+                };
+            }
+
+            update() {
+                if (!this.ctx) return;
+                
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.ctx.globalCompositeOperation = 'screen';
+
+                this.particles.forEach(p => {
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+                    p.life--;
+
+                    let opacity = Math.max(0, p.life / p.maxLife);
+                    let radius = Math.max(0.01, p.size * opacity);
+                    
+                    this.ctx.beginPath();
+                    this.ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+                    this.ctx.fillStyle = `rgba(${p.r}, ${p.g}, ${p.b}, ${opacity})`;
+                    this.ctx.fill();
+
+                    if (Math.random() > 0.5) {
+                        this.ctx.shadowBlur = 15 * opacity;
+                        this.ctx.shadowColor = `rgba(255, 68, 0, 0.4)`;
+                    }
+
+                    if (p.life <= 0 || p.y < -50) {
+                        const newP = this.createParticle();
+                        Object.assign(p, newP);
+                    }
+                });
+
+                requestAnimationFrame(() => this.update());
+            }
+        }
+
+        window.addEventListener('load', () => {
+            new FireSystem('heroCanvas', 120, 5, 25, 1.5, 0.8).update();
+            new FireSystem('skillsCanvas', 200, 2, 8, 0.8, 0.4).update();
+            new FireSystem('experienceCanvas', 150, 4, 20, 1.2, 0.6).update();
+            new FireSystem('blogCanvas', 80, 5, 30, 0.5, 0.3).update();
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '1rem 1.5rem';
+                nav.style.background = 'rgba(5, 0, 0, 0.95)';
+            } else {
+                nav.style.padding = '1.5rem';
+                nav.style.background = 'rgba(10, 0, 0, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
